@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SENATI – Formación Técnica de Excelencia</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --azul: #1a2fcc;
+  --azul-deep: #0f1e99;
+  --azul-bright: #2d45f0;
+  --rojo: #e8112d;
+  --amarillo: #ffd000;
+  --blanco: #ffffff;
+  --gris: #8892b0;
+  --negro: #050a1a;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--negro);color:var(--blanco);overflow-x:hidden;cursor:none;}
+
+.cursor{width:12px;height:12px;background:var(--amarillo);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform .15s ease;mix-blend-mode:difference;}
+.cursor-ring{width:36px;height:36px;border:1.5px solid rgba(255,208,0,.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:72px;background:rgba(5,10,26,.75);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06);}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.logo-hex{width:42px;height:42px;background:var(--azul);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:.85rem;font-weight:800;color:white;letter-spacing:1px;}
+.logo-name{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;letter-spacing:3px;color:white;}
+.logo-sub{font-size:.6rem;color:var(--gris);letter-spacing:1.5px;text-transform:uppercase;margin-top:1px;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{text-decoration:none;color:rgba(255,255,255,.65);font-size:.82rem;font-weight:500;letter-spacing:.5px;transition:color .2s;position:relative;padding-bottom:4px;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--amarillo);transition:width .25s;}
+.nav-links a:hover{color:white;}
+.nav-links a:hover::after{width:100%;}
+.nav-btn{background:var(--azul);color:white;padding:10px 24px;border-radius:6px;font-size:.82rem;font-weight:600;letter-spacing:.5px;text-decoration:none;border:1px solid rgba(255,255,255,.15);transition:background .2s,transform .15s;}
+.nav-btn:hover{background:var(--azul-bright);transform:translateY(-1px);}
+
+.hero{min-height:100vh;display:grid;place-items:center;position:relative;overflow:hidden;padding:100px 48px 80px;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 40%,rgba(26,47,204,.5) 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 10% 80%,rgba(232,17,45,.15) 0%,transparent 60%),var(--negro);}
+.hero-bg::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;}
+.hero-bg::after{content:'';position:absolute;top:15%;right:5%;width:520px;height:520px;border:1px solid rgba(26,47,204,.3);border-radius:50%;animation:pulse 6s ease-in-out infinite;}
+.hero-ring2{position:absolute;top:10%;right:0%;width:700px;height:700px;border:1px solid rgba(26,47,204,.15);border-radius:50%;animation:pulse 8s ease-in-out infinite .5s;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.4;}50%{transform:scale(1.08);opacity:.15;}}
+.hero-content{position:relative;z-index:1;max-width:780px;animation:fadeUp .9s cubic-bezier(.16,1,.3,1) both;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(26,47,204,.25);border:1px solid rgba(26,47,204,.5);border-radius:100px;padding:6px 18px;font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:28px;}
+.hero-eyebrow span{width:6px;height:6px;background:var(--amarillo);border-radius:50%;display:inline-block;animation:blink 1.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,7vw,6rem);font-weight:800;line-height:.95;letter-spacing:-2px;margin-bottom:28px;text-transform:uppercase;}
+.hero h1 .line2{-webkit-text-stroke:1.5px rgba(255,255,255,.4);color:transparent;}
+.hero h1 .accent{color:var(--amarillo);}
+.hero-desc{font-size:1.05rem;color:rgba(255,255,255,.6);line-height:1.7;max-width:520px;margin-bottom:44px;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+.btn-hero{background:var(--azul);color:white;padding:16px 36px;border-radius:8px;font-size:.95rem;font-weight:600;text-decoration:none;letter-spacing:.5px;border:1px solid rgba(255,255,255,.1);transition:all .2s;position:relative;overflow:hidden;}
+.btn-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.1));opacity:0;transition:opacity .2s;}
+.btn-hero:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(26,47,204,.5);}
+.btn-hero:hover::before{opacity:1;}
+.btn-ghost{color:rgba(255,255,255,.7);padding:16px 28px;border-radius:8px;font-size:.95rem;font-weight:500;text-decoration:none;letter-spacing:.5px;border:1px solid rgba(255,255,255,.15);transition:all .2s;}
+.btn-ghost:hover{color:white;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.05);}
+
+.hero-stats{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.07);z-index:1;}
+.stat-item{padding:24px 32px;border-right:1px solid rgba(255,255,255,.07);}
+.stat-item:last-child{border-right:none;}
+.stat-val{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--amarillo);line-height:1;margin-bottom:4px;}
+.stat-lbl{font-size:.72rem;color:var(--gris);letter-spacing:1px;text-transform:uppercase;}
+
+.section{padding:100px 48px;}
+.tag-pill{display:inline-block;background:rgba(26,47,204,.2);border:1px solid rgba(26,47,204,.4);color:rgba(255,255,255,.7);font-size:.68rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:5px 16px;border-radius:100px;margin-bottom:16px;}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;text-transform:uppercase;letter-spacing:-1px;line-height:1;margin-bottom:14px;}
+.section-sub{color:var(--gris);font-size:.95rem;line-height:1.7;max-width:500px;}
+
+.carreras-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;flex-wrap:wrap;gap:20px;}
+.ver-todas{color:rgba(255,255,255,.5);font-size:.82rem;text-decoration:none;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:2px;transition:color .2s,border-color .2s;}
+.ver-todas:hover{color:var(--amarillo);border-color:var(--amarillo);}
+.carreras-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.carr-card{position:relative;overflow:hidden;padding:40px 36px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);transition:background .3s;cursor:pointer;}
+.carr-card:hover{background:rgba(26,47,204,.15);}
+.carr-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--color,var(--azul));transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1);}
+.carr-card:hover::before{transform:scaleX(1);}
+.carr-num{font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;color:rgba(255,255,255,.2);letter-spacing:2px;margin-bottom:24px;}
+.carr-icon{font-size:2.5rem;margin-bottom:20px;display:block;transition:transform .3s;}
+.carr-card:hover .carr-icon{transform:scale(1.1);}
+.carr-card h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+.carr-card p{font-size:.82rem;color:var(--gris);line-height:1.6;}
+.carr-arrow{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.3);letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:color .2s,gap .2s;}
+.carr-card:hover .carr-arrow{color:var(--amarillo);gap:10px;}
+
+.dual-section{background:linear-gradient(135deg,var(--azul-deep) 0%,var(--azul) 100%);position:relative;overflow:hidden;}
+.dual-section::before{content:'';position:absolute;right:-200px;top:-200px;width:600px;height:600px;border:1px solid rgba(255,255,255,.08);border-radius:50%;}
+.dual-section::after{content:'';position:absolute;right:-100px;top:-100px;width:400px;height:400px;border:1px solid rgba(255,255,255,.06);border-radius:50%;}
+.dual-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1;}
+.dual-left .section-sub{max-width:400px;color:rgba(255,255,255,.7);}
+.dual-steps{margin-top:40px;display:flex;flex-direction:column;gap:16px;}
+.dual-step{display:flex;gap:20px;align-items:flex-start;padding:20px;background:rgba(255,255,255,.07);border-radius:10px;border:1px solid rgba(255,255,255,.1);transition:background .2s;}
+.dual-step:hover{background:rgba(255,255,255,.12);}
+.step-num2{width:36px;height:36px;min-width:36px;background:var(--amarillo);color:var(--negro);border-radius:8px;font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.step-info h4{font-size:.9rem;font-weight:600;margin-bottom:4px;}
+.step-info p{font-size:.8rem;color:rgba(255,255,255,.6);line-height:1.5;}
+.dual-right{display:flex;flex-direction:column;gap:14px;}
+.metric-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:22px 28px;display:flex;align-items:center;gap:20px;transition:transform .2s,background .2s;}
+.metric-card:hover{transform:translateX(8px);background:rgba(255,255,255,.12);}
+.metric-icon{font-size:1.8rem;}
+.metric-val{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--amarillo);}
+.metric-lbl{font-size:.75rem;color:rgba(255,255,255,.6);margin-top:2px;}
+
+.admision-section{background:rgba(255,255,255,.02);}
+.admision-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.form-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:44px 40px;}
+.form-card h3{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;text-transform:uppercase;letter-spacing:-.5px;margin-bottom:30px;}
+.fgroup{margin-bottom:18px;}
+.fgroup label{display:block;font-size:.72rem;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;}
+.fgroup input,.fgroup select{width:100%;padding:14px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:white;font-size:.9rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s,background .2s;}
+.fgroup input::placeholder{color:rgba(255,255,255,.25);}
+.fgroup input:focus,.fgroup select:focus{border-color:var(--azul-bright);background:rgba(26,47,204,.15);}
+.fgroup select option{background:var(--negro);}
+.btn-submit{width:100%;padding:16px;background:linear-gradient(135deg,var(--azul),var(--azul-bright));border:none;border-radius:8px;color:white;font-size:.95rem;font-weight:700;font-family:'Syne',sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:opacity .2s,transform .15s;margin-top:8px;}
+.btn-submit:hover{opacity:.9;transform:translateY(-2px);}
+.admision-info{padding-top:20px;}
+.admision-info .section-sub{margin-bottom:36px;}
+.timeline{display:flex;flex-direction:column;}
+.tl-item{display:flex;gap:20px;position:relative;padding-bottom:30px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-left{display:flex;flex-direction:column;align-items:center;}
+.tl-dot{width:14px;height:14px;min-height:14px;background:var(--azul);border-radius:50%;border:2px solid var(--azul-bright);box-shadow:0 0 12px rgba(26,47,204,.6);margin-top:3px;}
+.tl-line{width:1px;flex:1;background:linear-gradient(to bottom,rgba(26,47,204,.5),transparent);margin-top:4px;}
+.tl-item:last-child .tl-line{display:none;}
+.tl-content h4{font-size:.9rem;font-weight:600;margin-bottom:4px;}
+.tl-content p{font-size:.8rem;color:var(--gris);line-height:1.5;}
+
+.noticias-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2px;margin-top:56px;}
+.noticia{position:relative;overflow:hidden;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);transition:background .3s;cursor:pointer;}
+.noticia:hover{background:rgba(255,255,255,.06);}
+.noticia-emo{font-size:3rem;padding:40px 32px 0;display:block;}
+.noticia-body{padding:20px 32px 36px;}
+.noticia-cat{font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amarillo);margin-bottom:10px;}
+.noticia h4{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;line-height:1.3;margin-bottom:10px;}
+.noticia.big h4{font-size:1.3rem;}
+.noticia p{font-size:.8rem;color:var(--gris);line-height:1.6;}
+.noticia-date{margin-top:16px;font-size:.7rem;color:rgba(255,255,255,.25);letter-spacing:.5px;}
+
+.empresas-section{text-align:center;}
+.empresas-section .section-sub{margin:0 auto 52px;text-align:center;}
+.empresas-marquee-wrap{overflow:hidden;position:relative;}
+.empresas-marquee-wrap::before,.empresas-marquee-wrap::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:1;}
+.empresas-marquee-wrap::before{left:0;background:linear-gradient(to right,var(--negro),transparent);}
+.empresas-marquee-wrap::after{right:0;background:linear-gradient(to left,var(--negro),transparent);}
+.empresas-track{display:flex;gap:16px;animation:marquee 22s linear infinite;width:max-content;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.empresa-chip{padding:14px 28px;border:1px solid rgba(255,255,255,.1);border-radius:100px;font-size:.85rem;font-weight:600;color:rgba(255,255,255,.5);white-space:nowrap;transition:color .2s,border-color .2s;background:rgba(255,255,255,.02);}
+.empresa-chip:hover{color:white;border-color:rgba(255,255,255,.3);}
+
+footer{background:rgba(255,255,255,.02);border-top:1px solid rgba(255,255,255,.07);padding:72px 48px 36px;}
+.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px;}
+.f-brand p{font-size:.83rem;color:var(--gris);line-height:1.7;max-width:240px;margin-top:10px;}
+.f-col h5{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:20px;}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.f-col a{text-decoration:none;color:rgba(255,255,255,.55);font-size:.85rem;transition:color .2s;}
+.f-col a:hover{color:var(--amarillo);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.06);padding-top:28px;font-size:.75rem;color:rgba(255,255,255,.25);}
+.footer-bottom a{color:rgba(255,255,255,.25);text-decoration:none;margin-left:24px;}
+.footer-bottom a:hover{color:rgba(255,255,255,.5);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+
+@media(max-width:900px){
+  nav{padding:0 24px;}.nav-links{display:none;}
+  .hero{padding:100px 24px 80px;}.hero-stats{grid-template-columns:repeat(2,1fr);}
+  .section{padding:72px 24px;}
+  .carreras-grid{grid-template-columns:1fr 1fr;}
+  .dual-inner,.admision-grid{grid-template-columns:1fr;}
+  .noticias-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-hex">S</div>
+    <div>
+      <div class="logo-name">SENATI</div>
+      <div class="logo-sub">Formación Técnica</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Inicio</a></li>
+    <li><a href="#">Carreras</a></li>
+    <li><a href="#">Admisión</a></li>
+    <li><a href="#">Empresas</a></li>
+    <li><a href="#">Nosotros</a></li>
+  </ul>
+  <a href="#" class="nav-btn">Postular →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ring2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span></span>
+      Líder en formación técnica del Perú
+    </div>
+    <h1>
+      Construye<br>
+      <span class="line2">tu futuro</span><br>
+      con <span class="accent">SENATI</span>
+    </h1>
+    <p class="hero-desc">Carreras técnicas de alta demanda con formación dual: aprende trabajando en las mejores empresas del país. 60 años formando técnicos de excelencia.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-hero">Explorar Carreras</a>
+      <a href="#" class="btn-ghost">Ver admisión 2026</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-val">+60</div><div class="stat-lbl">Años de Experiencia</div></div>
+    <div class="stat-item"><div class="stat-val">72</div><div class="stat-lbl">Sedes en el Perú</div></div>
+    <div class="stat-item"><div class="stat-val">300K+</div><div class="stat-lbl">Egresados</div></div>
+    <div class="stat-item"><div class="stat-val">95%</div><div class="stat-lbl">Empleabilidad</div></div>
+  </div>
+</section>
+
+<!-- CARRERAS -->
+<section class="section">
+  <div class="carreras-header">
+    <div>
+      <div class="tag-pill">Oferta Educativa</div>
+      <div class="section-title">Carreras<br>Técnicas</div>
+    </div>
+    <a href="#" class="ver-todas">Ver todas las carreras ↗</a>
+  </div>
+  <div class="carreras-grid">
+    <div class="carr-card" style="--color:#1a2fcc"><div class="carr-num">01</div><span class="carr-icon">⚙️</span><h3>Mecánica de Producción</h3><p>Fabricación y mantenimiento de maquinaria industrial, metrología y control de calidad.</p><a class="carr-arrow">Conocer más →</a></div>
+    <div class="carr-card" style="--color:#e8112d"><div class="carr-num">02</div><span class="carr-icon">⚡</span><h3>Electricidad Industrial</h3><p>Instalaciones eléctricas, automatización y control de sistemas de potencia y PLC.</p><a class="carr-arrow">Conocer más →</a></div>
+    <div class="carr-card" style="--color:#ffd000"><div class="carr-num">03</div><span class="carr-icon">💻</span><h3>Computación e Informática</h3><p>Desarrollo de software, redes, soporte técnico y ciberseguridad empresarial.</p><a class="carr-arrow">Conocer más →</a></div>
+    <div class="carr-card" style="--color:#00d4aa"><div class="carr-num">04</div><span class="carr-icon">🔩</span><h3>Mecatrónica Industrial</h3><p>Integración de sistemas mecánicos, electrónicos y de control automatizado.</p><a class="carr-arrow">Conocer más →</a></div>
+    <div class="carr-card" style="--color:#f97316"><div class="carr-num">05</div><span class="carr-icon">🏗️</span><h3>Construcción Civil</h3><p>Diseño, edificación y supervisión de obras civiles con énfasis en seguridad.</p><a class="carr-arrow">Conocer más →</a></div>
+    <div class="carr-card" style="--color:#a855f7"><div class="carr-num">06</div><span class="carr-icon">🚗</span><h3>Mecánica Automotriz</h3><p>Diagnóstico, mantenimiento y reparación de vehículos modernos e híbridos.</p><a class="carr-arrow">Conocer más →</a></div>
+  </div>
+</section>
+
+<!-- MODELO DUAL -->
+<section class="section dual-section">
+  <div class="dual-inner">
+    <div class="dual-left">
+      <div class="tag-pill">Modelo Educativo</div>
+      <div class="section-title">Formación<br>Dual</div>
+      <p class="section-sub">Aprende en el aula y en la empresa al mismo tiempo. Nuestro modelo único te garantiza experiencia real desde el primer día.</p>
+      <div class="dual-steps">
+        <div class="dual-step"><div class="step-num2">1</div><div class="step-info"><h4>Elige tu carrera y empresa</h4><p>Selecciona tu carrera y una empresa convenio donde realizarás tu formación práctica.</p></div></div>
+        <div class="dual-step"><div class="step-num2">2</div><div class="step-info"><h4>Formación teórica en SENATI</h4><p>Recibe clases especializadas con equipos de última generación en nuestros centros.</p></div></div>
+        <div class="dual-step"><div class="step-num2">3</div><div class="step-info"><h4>Práctica en empresa real</h4><p>Aplica tus conocimientos en empresas líderes, ganando experiencia y remuneración.</p></div></div>
+        <div class="dual-step"><div class="step-num2">4</div><div class="step-info"><h4>Título y empleo garantizado</h4><p>Al egresar obtienes tu título técnico y una ventaja real en el mercado laboral.</p></div></div>
+      </div>
+    </div>
+    <div class="dual-right">
+      <div class="metric-card"><div class="metric-icon">🏭</div><div><div class="metric-val">+8,000</div><div class="metric-lbl">Empresas convenio activas</div></div></div>
+      <div class="metric-card"><div class="metric-icon">🎓</div><div><div class="metric-val">95%</div><div class="metric-lbl">Tasa de empleabilidad</div></div></div>
+      <div class="metric-card"><div class="metric-icon">📍</div><div><div class="metric-val">72</div><div class="metric-lbl">Centros a nivel nacional</div></div></div>
+      <div class="metric-card"><div class="metric-icon">⏱️</div><div><div class="metric-val">3 años</div><div class="metric-lbl">Duración promedio de carrera</div></div></div>
+      <div class="metric-card"><div class="metric-icon">💰</div><div><div class="metric-val">S/ 1,200+</div><div class="metric-lbl">Ingreso promedio de egresados</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISIÓN -->
+<section class="section admision-section">
+  <div class="admision-grid">
+    <div class="admision-info">
+      <div class="tag-pill">Admisión 2026</div>
+      <div class="section-title">Inicia Tu<br>Postulación</div>
+      <p class="section-sub">Sigue estos pasos y comienza tu camino hacia una carrera técnica de éxito en la institución líder del Perú.</p>
+      <div class="timeline" style="margin-top:40px;">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-content"><h4>Elige tu carrera y sede</h4><p>Explora nuestra oferta y selecciona la carrera que más se adapta a tu perfil.</p></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-content"><h4>Registro en línea</h4><p>Completa el formulario con tus datos personales y documentos requeridos.</p></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-content"><h4>Evaluación de aptitudes</h4><p>Rinde el examen de admisión presencial en la sede de tu elección.</p></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-content"><h4>Matrícula y bienvenida</h4><p>Revisa los resultados, completa tu matrícula y comienza tu formación técnica.</p></div></div>
+      </div>
+    </div>
+    <div class="form-card">
+      <h3>Solicitar Información</h3>
+      <div class="fgroup"><label>Nombre Completo</label><input type="text" placeholder="Tu nombre y apellidos"/></div>
+      <div class="fgroup"><label>Correo Electrónico</label><input type="email" placeholder="correo@ejemplo.com"/></div>
+      <div class="fgroup"><label>Teléfono</label><input type="tel" placeholder="+51 9XX XXX XXX"/></div>
+      <div class="fgroup"><label>Carrera de Interés</label><select><option value="">Selecciona una carrera</option><option>Mecánica de Producción</option><option>Electricidad Industrial</option><option>Computación e Informática</option><option>Mecatrónica Industrial</option><option>Construcción Civil</option><option>Mecánica Automotriz</option></select></div>
+      <div class="fgroup"><label>Sede más Cercana</label><select><option value="">Selecciona una sede</option><option>Lima – Los Olivos</option><option>Lima – San Juan de Lurigancho</option><option>Arequipa</option><option>Trujillo</option><option>Cusco</option><option>Piura</option></select></div>
+      <button class="btn-submit">Solicitar Información Gratuita</button>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICIAS -->
+<section class="section">
+  <div class="tag-pill">Noticias</div>
+  <div class="section-title">Últimas<br>Novedades</div>
+  <div class="noticias-grid">
+    <div class="noticia big"><span class="noticia-emo">🏆</span><div class="noticia-body"><div class="noticia-cat">Logros Institucionales</div><h4>SENATI recibe premio a la Excelencia en Formación Técnica 2026 a nivel latinoamericano</h4><p>La institución fue reconocida por su modelo de formación dual, sus altas tasas de empleabilidad y su impacto en el desarrollo industrial del Perú.</p><div class="noticia-date">15 de abril, 2026</div></div></div>
+    <div class="noticia"><span class="noticia-emo">🤝</span><div class="noticia-body"><div class="noticia-cat">Convenios</div><h4>Nuevo convenio con empresas del sector minero</h4><p>Más de 500 puestos disponibles para egresados en el sector minero e industria pesada.</p><div class="noticia-date">10 de abril, 2026</div></div></div>
+    <div class="noticia"><span class="noticia-emo">📚</span><div class="noticia-body"><div class="noticia-cat">Admisión</div><h4>Apertura del proceso de admisión 2026-II a nivel nacional</h4><p>Postula desde cualquier parte del Perú en todos nuestros 72 centros de formación.</p><div class="noticia-date">5 de abril, 2026</div></div></div>
+  </div>
+</section>
+
+<!-- EMPRESAS -->
+<section class="section empresas-section">
+  <div class="tag-pill">Empresas Aliadas</div>
+  <div class="section-title" style="margin-bottom:12px;">Trabajan con<br>Nuestros Egresados</div>
+  <p class="section-sub">Las mejores empresas del Perú y el mundo confían en la formación SENATI.</p>
+  <div class="empresas-marquee-wrap">
+    <div class="empresas-track">
+      <div class="empresa-chip">Backus</div><div class="empresa-chip">Gloria</div><div class="empresa-chip">Volvo</div><div class="empresa-chip">Ferreyros</div><div class="empresa-chip">Southern Copper</div><div class="empresa-chip">Komatsu</div><div class="empresa-chip">Repsol</div><div class="empresa-chip">Alicorp</div><div class="empresa-chip">TASA</div><div class="empresa-chip">Shougang</div><div class="empresa-chip">Engie</div><div class="empresa-chip">Antamina</div>
+      <div class="empresa-chip">Backus</div><div class="empresa-chip">Gloria</div><div class="empresa-chip">Volvo</div><div class="empresa-chip">Ferreyros</div><div class="empresa-chip">Southern Copper</div><div class="empresa-chip">Komatsu</div><div class="empresa-chip">Repsol</div><div class="empresa-chip">Alicorp</div><div class="empresa-chip">TASA</div><div class="empresa-chip">Shougang</div><div class="empresa-chip">Engie</div><div class="empresa-chip">Antamina</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="f-brand">
+      <div class="logo-hex">S</div>
+      <div class="logo-name" style="margin-top:10px;">SENATI</div>
+      <p>Formamos técnicos y profesionales de excelencia para la industria peruana, con más de 60 años de trayectoria.</p>
+    </div>
+    <div class="f-col"><h5>Institución</h5><ul><li><a href="#">Quiénes somos</a></li><li><a href="#">Historia</a></li><li><a href="#">Autoridades</a></li><li><a href="#">Sedes</a></li><li><a href="#">Transparencia</a></li></ul></div>
+    <div class="f-col"><h5>Estudiantes</h5><ul><li><a href="#">Aula Virtual</a></li><li><a href="#">Intranet</a></li><li><a href="#">Bolsa de Trabajo</a></li><li><a href="#">Calendario</a></li><li><a href="#">Biblioteca</a></li></ul></div>
+    <div class="f-col"><h5>Contacto</h5><ul><li><a href="#">📞 (01) 533-0400</a></li><li><a href="#">✉️ info@senati.edu.pe</a></li><li><a href="#">📍 Av. Mendiola 3520</a></li><li><a href="#">Los Olivos, Lima</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SENATI — Todos los derechos reservados.</span>
+    <div><a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Accesibilidad</a></div>
+  </div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur');
+const ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx-6+'px';cur.style.top=my-6+'px';
+});
+(function animRing(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx-18+'px';ring.style.top=ry-18+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.carr-card,.noticia,.metric-card,.dual-step').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.style.transform='scale(2.5)');
+  el.addEventListener('mouseleave',()=>cur.style.transform='scale(1)');
+});
+</script>
+</body>
+</html>
